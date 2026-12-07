@@ -1,0 +1,252 @@
+/* ==========================================================================
+   NEURON — LEARN DESIGN | Living Interface, Ambient Motion & Transitions
+   GPU-composited animations respecting prefers-reduced-motion.
+   ========================================================================== */
+
+/* ---------------- 1. LIVING AMBIENT BACKGROUND LAYER ---------------- */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 14% 14%, rgba(16, 46, 98, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 86% 78%, rgba(10, 36, 82, 0.36) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 72% 18%, rgba(56, 189, 248, 0.06) 0%, transparent 60%),
+    var(--bg-navy);
+}
+
+#ambient-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Soft Atmospheric Orbs */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  will-change: transform, opacity;
+}
+
+.ambient-orb-1 {
+  width: min(520px, 70vw);
+  height: min(520px, 70vw);
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(28, 78, 162, 0.22) 0%, rgba(12, 34, 74, 0.08) 55%, transparent 75%);
+  animation: orbDriftA 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb-2 {
+  width: min(460px, 65vw);
+  height: min(460px, 65vw);
+  bottom: -14%;
+  right: -6%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(19, 52, 110, 0.12) 50%, transparent 74%);
+  animation: orbDriftB 32s ease-in-out infinite alternate;
+}
+
+.ambient-orb-3 {
+  width: min(320px, 50vw);
+  height: min(320px, 50vw);
+  top: 42%;
+  left: 52%;
+  background: radial-gradient(circle, rgba(245, 201, 40, 0.03) 0%, rgba(18, 45, 96, 0.08) 50%, transparent 74%);
+  animation: orbDriftC 22s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+  100% { transform: translate3d(48px, 34px, 0) scale(1.08); opacity: 0.95; }
+}
+
+@keyframes orbDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.65; }
+  100% { transform: translate3d(-44px, -36px, 0) scale(1.06); opacity: 0.9; }
+}
+
+@keyframes orbDriftC {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.95); opacity: 0.6; }
+  100% { transform: translate3d(-42%, -56%, 0) scale(1.08); opacity: 0.85; }
+}
+
+/* Subtle Floating Geometric Design Primitives */
+.ambient-geo {
+  position: absolute;
+  opacity: 0.06;
+  will-change: transform;
+}
+
+.ambient-geo-ring {
+  width: 180px;
+  height: 180px;
+  top: 18%;
+  right: 11%;
+  border-radius: 50%;
+  border: 1px dashed rgba(154, 198, 255, 0.65);
+  animation: geoSpinFloat 36s linear infinite;
+}
+
+.ambient-geo-tri {
+  width: 84px;
+  height: 84px;
+  bottom: 22%;
+  left: 8%;
+  border: 1px solid rgba(245, 201, 40, 0.55);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  animation: geoFloatSlow 24s ease-in-out infinite alternate;
+}
+
+.ambient-geo-square {
+  width: 58px;
+  height: 58px;
+  top: 62%;
+  right: 18%;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.6);
+  animation: geoTiltFloat 28s ease-in-out infinite alternate;
+}
+
+@keyframes geoSpinFloat {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-12px, 14px, 0) rotate(180deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(360deg); }
+}
+
+@keyframes geoFloatSlow {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(22px, -28px, 0) rotate(24deg); }
+}
+
+@keyframes geoTiltFloat {
+  0% { transform: translate3d(0, 0, 0) rotate(12deg); }
+  100% { transform: translate3d(-18px, 24px, 0) rotate(-18deg); }
+}
+
+@media (max-width: 640px) {
+  .ambient-geo-ring { width: 120px; height: 120px; right: 4%; }
+  .ambient-geo-square { display: none; }
+}
+
+/* ---------------- 2. PAGE & CONTENT TRANSITIONS ---------------- */
+.page-shell {
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.page-shell.is-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-shell.is-entering {
+  animation: pageEnter 280ms var(--ease-out) both;
+}
+
+@keyframes pageEnter {
+  0% { opacity: 0.72; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.content-swap {
+  animation: contentSwap 260ms var(--ease-out) both;
+}
+
+@keyframes contentSwap {
+  0% { opacity: 0.15; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- 3. SCROLL-TRIGGERED REVEALS & STAGGER ---------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 460ms var(--ease-out), transform 460ms var(--ease-out);
+  transition-delay: calc(var(--stagger, 0) * 50ms);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------- 4. MODALS, TOASTS & INTERACTIVE POLISH ---------------- */
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes modalPopOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(10px) scale(0.97); }
+}
+
+@keyframes toastEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Subtle SVG zoom inside interactive inspiration cards */
+.card-interactive svg {
+  transition: transform 420ms var(--ease-out);
+}
+
+.card-interactive:hover svg {
+  transform: scale(1.03);
+}
+
+/* ---------------- 5. REDUCED MOTION ACCESSIBILITY ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-orb,
+  .ambient-geo,
+  .neuron-blue-aura,
+  .neuron-energy-stem,
+  .neuron-layer-brain,
+  .neuron-specular-sweep,
+  .neuron-orbit-outer,
+  .neuron-orbit-inner,
+  .neuron-palm-core,
+  .finger-node,
+  .energy-ray,
+  .neuron-hud-dot,
+  .hero-brand-pill,
+  .hero-headline,
+  .hero-subtitle,
+  .hero-cta-row,
+  .neuron-subject-box,
+  .page-shell,
+  .page-shell.is-entering,
+  .content-swap {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

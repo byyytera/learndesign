@@ -1,0 +1,239 @@
+/* ==========================================================================
+   NEURON — LEARN DESIGN | Cohesive Brand Color System & Bilingual Typography
+   Palette:
+     Deep Midnight Navy: #030814 / #050D1E / #0C1A35
+     Electric Blue Glow: #38BDF8 (atmospheric & technical accents)
+     Editorial Yellow:   #F5C928 / #FFD84D (primary highlight & CTA)
+     White & Off-White:  #FFFFFF / #E8EEF7 / #C7D3E6
+     Black Ink Accent:   #0B1220
+   ========================================================================== */
+
+:root {
+  /* Core Midnight Navy Background & Elevation Hierarchy */
+  --bg-navy-deep: #030814;
+  --bg-navy: #050D1E;
+  --bg-navy-alt: #0B1933;
+  --bg-navy-elevated: #112347;
+  --bg-surface-1: rgba(9, 21, 46, 0.88);
+  --bg-surface-2: rgba(14, 30, 64, 0.94);
+  --bg-surface-inset: #040B1A;
+  --bg-surface-glass: rgba(7, 16, 36, 0.82);
+  --bg-surface-subtle: rgba(13, 30, 64, 0.72);
+  --bg-white: #FFFFFF;
+
+  /* Brand Accent: Editorial Yellow & Electric Blue */
+  --accent-yellow: #F5C928;
+  --accent-yellow-hover: #FFD84D;
+  --accent-yellow-dim: rgba(245, 201, 40, 0.14);
+  --accent-blue: #38BDF8;
+  --accent-blue-bright: #7DD3FC;
+  --accent-blue-dim: rgba(56, 189, 248, 0.14);
+
+  /* Accessible Ink Hierarchy */
+  --ink-white: #FFFFFF;
+  --ink-offwhite: #E8EEF7;
+  --ink-white-soft: #C7D3E6;
+  --ink-slate: #93A6C4;
+  --ink-black: #0B1220;
+  --ink-muted: #4A5568;
+  --text-primary: #FFFFFF;
+  --text-secondary: #C7D3E6;
+
+  /* Semantic Status (calibrated for dark navy contrast) */
+  --status-success: #22C58B;
+  --status-success-ink: #6EE7B7;
+  --status-warning: #F5C928;
+  --status-error: #F0626C;
+  --status-error-ink: #FCA5A5;
+
+  /* Hairline Borders */
+  --border-dark: rgba(148, 179, 224, 0.16);
+  --border-dark-strong: rgba(148, 179, 224, 0.28);
+  --border-dark-yellow: rgba(245, 201, 40, 0.48);
+  --border-blue: rgba(56, 189, 248, 0.30);
+  --border-light: rgba(148, 179, 224, 0.18);
+
+  /* Bilingual Editorial & Technical Typography System */
+  --font-hero: 'Playfair Display', 'Cairo', Georgia, serif;
+  --font-editorial: 'Playfair Display', 'Cairo', Georgia, serif;
+  --font-heading: 'Space Grotesk', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-subheading: 'Manrope', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Manrope', 'Inter', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'IBM Plex Sans Arabic', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Tajawal', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Type Scale */
+  --text-hero: clamp(2.15rem, 4.8vw, 4.35rem);
+
+  /* Spacing & Radii */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.25rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Atmospheric Depth & Restraint Shadows */
+  --shadow-dark: 0 20px 50px rgba(2, 6, 16, 0.62);
+  --shadow-card: 0 12px 32px rgba(2, 6, 16, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-light: 0 12px 32px rgba(2, 6, 16, 0.42);
+
+  /* Motion Curves & Timings */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-mechanical: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --dur-fast: 170ms;
+  --dur-med: 280ms;
+  --dur-slow: 460ms;
+
+  --container-max: 1260px;
+  --header-height: 74px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-navy);
+  color: var(--ink-offwhite);
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.92rem + 0.16vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent-yellow);
+  color: var(--ink-black);
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink-white);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+h3, h4 {
+  font-family: var(--font-subheading);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.32;
+}
+
+p, li {
+  overflow-wrap: break-word;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+  line-height: 1.8;
+}
+
+html[dir="rtl"] .font-editorial,
+html[dir="rtl"] .section-title,
+html[dir="rtl"] .hero-headline,
+html[dir="rtl"] h1,
+html[dir="rtl"] h2 {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  font-family: 'IBM Plex Sans Arabic', 'Tajawal', 'Cairo', sans-serif;
+  letter-spacing: 0;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 16px;
+  z-index: 9999;
+  background: var(--accent-yellow);
+  color: var(--ink-black);
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-navy-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: #1D345E;
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-yellow);
+}

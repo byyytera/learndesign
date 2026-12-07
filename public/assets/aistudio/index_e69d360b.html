@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEARN DESIGN — Learn. Explore. Create. | NEURON</title>
+  <meta name="description" content="LEARN DESIGN by NEURON — A bilingual interactive graphic design learning platform with 63 Academy lessons, 36 Dictionary terms, interactive Color & Typography Labs, Poster Studio, and Challenges. Created and managed by Nofi." />
+  <meta name="author" content="Nofi — NEURON" />
+  <meta name="theme-color" content="#050D1E" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://byyytera.github.io/" />
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LEARN DESIGN | NEURON" />
+  <meta property="og:title" content="LEARN DESIGN — Learn. Explore. Create. | NEURON" />
+  <meta property="og:description" content="A bilingual (EN/AR) interactive graphic design learning platform by NEURON: 63 Academy lessons, 36 Dictionary terms, Color & Typography Labs, Poster Studio, and Challenges." />
+  <meta property="og:url" content="https://byyytera.github.io/" />
+  <meta property="og:image" content="https://byyytera.github.io/assets/learn-design-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LEARN DESIGN by NEURON — Robotic hand presenting an electric-blue digital brain with platform curriculum highlights" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_DZ" />
+
+  <!-- Twitter / X Sharing -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LEARN DESIGN — Learn. Explore. Create. | NEURON" />
+  <meta name="twitter:description" content="Bilingual interactive graphic design learning platform by NEURON — 63 lessons, 36 dictionary terms, Color & Typography Labs, Poster Lab, and Challenges." />
+  <meta name="twitter:image" content="https://byyytera.github.io/assets/learn-design-og.jpg" />
+  <meta name="twitter:image:alt" content="LEARN DESIGN by NEURON social preview" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "LEARN DESIGN",
+    "alternateName": "LEARN DESIGN by NEURON",
+    "url": "https://byyytera.github.io/",
+    "image": "https://byyytera.github.io/assets/learn-design-og.jpg",
+    "description": "A bilingual (English & Arabic) interactive graphic design learning platform created and managed by Nofi under NEURON — Artificial Intelligence & Informatics Club.",
+    "founder": {
+      "@type": "Person",
+      "name": "Nofi"
+    },
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "NEURON — Artificial Intelligence & Informatics Club",
+      "url": "https://neuron-ai-club.vercel.app/ar/",
+      "sameAs": [
+        "https://www.instagram.com/neuronclub.dz/",
+        "https://neuron-ai-club.vercel.app/ar/"
+      ]
+    }
+  }
+  </script>
+
+  <!-- English & Arabic Typography System: Playfair Display, Space Grotesk, Manrope, Inter, JetBrains Mono, IBM Plex Sans Arabic, Tajawal, Cairo (+ Lab fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/labs.css" />
+  <link rel="stylesheet" href="styles/motion.css" />
+</head>
+<body>
+  <!-- AMBIENT LIVING BACKGROUND LAYER -->
+  <div id="ambient-bg" class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <div class="ambient-geo ambient-geo-ring"></div>
+    <div class="ambient-geo ambient-geo-tri"></div>
+    <div class="ambient-geo ambient-geo-square"></div>
+    <canvas id="ambient-particles"></canvas>
+  </div>
+
+  <a class="skip-link" href="#app-view" data-i18n="nav.skip">Skip to main content</a>
+
+  <!-- CLEAN 5-DESTINATION HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-lockup" data-nav="home" aria-label="LEARN DESIGN Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="#0B1933"/>
+            <circle cx="17" cy="7" r="4" fill="#0B1933"/>
+            <polygon points="3,21 11,13 19,21" fill="#0B1933"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">LEARN DESIGN</span>
+          <span class="brand-sub" data-i18n="brand.sub">BY NEURON</span>
+        </div>
+      </a>
+
+      <!-- Minimal 5 Main Destinations (+ Home) -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <button class="nav-link active" data-nav="home" data-i18n="nav.home">Home</button>
+        <button class="nav-link" data-nav="learn" data-i18n="nav.learn">Learn</button>
+        <button class="nav-link" data-nav="create" data-i18n="nav.create">Create</button>
+        <button class="nav-link" data-nav="labs" data-i18n="nav.labs">Labs</button>
+        <button class="nav-link" data-nav="challenges" data-i18n="nav.challenges">Challenges</button>
+        <button class="nav-link" data-nav="explore" data-i18n="nav.explore">Explore</button>
+      </nav>
+
+      <!-- Language Selector + Profile Menu + Mobile Toggle -->
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">AR</button>
+        </div>
+
+        <div class="profile-menu-wrap" id="profile-menu-wrap">
+          <button type="button" class="profile-pill" id="profile-menu-trigger" aria-expanded="false" aria-haspopup="true">
+            <span class="profile-level-dot" id="header-lvl-dot">L1</span>
+            <span class="profile-pill-label"><span data-i18n="nav.profile">Profile</span> · <span id="header-pts-label" class="font-mono">0</span></span>
+          </button>
+          <div class="profile-dropdown" role="menu">
+            <button type="button" class="dropdown-item" data-nav="progress" data-i18n="nav.progress" role="menuitem">My Progress</button>
+            <button type="button" class="dropdown-item" id="menu-sound-toggle" role="menuitem">Sound Effects: OFF</button>
+            <button type="button" class="dropdown-item" data-nav="admin" data-i18n="nav.admin" role="menuitem">Admin Console</button>
+          </div>
+        </div>
+
+        <button id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span class="brand-title">LEARN DESIGN</span>
+      <button id="mobile-menu-close" class="btn btn-ghost btn-sm" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="lang-switch" style="align-self:flex-start;" role="group" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+      <button type="button" class="lang-btn" data-lang-btn="ar">العربية</button>
+    </div>
+
+    <div>
+      <button class="drawer-link" data-nav="home" data-i18n="nav.home">Home</button>
+
+      <div class="drawer-group-title" data-i18n="nav.learn">Learn</div>
+      <button class="drawer-link" data-nav="academy" data-i18n="nav.academy">Design Academy</button>
+      <button class="drawer-link" data-nav="dictionary" data-i18n="nav.dictionary">Design Dictionary</button>
+
+      <div class="drawer-group-title" data-i18n="nav.create">Create</div>
+      <button class="drawer-link" data-nav="playground" data-i18n="nav.playground">Design Playground</button>
+      <button class="drawer-link" data-nav="poster-lab" data-i18n="nav.posterLab">Poster Composition Lab</button>
+
+      <div class="drawer-group-title" data-i18n="nav.labs">Labs</div>
+      <button class="drawer-link" data-nav="color-lab" data-i18n="nav.colorLab">Color Lab</button>
+      <button class="drawer-link" data-nav="typography-lab" data-i18n="nav.typographyLab">Typography Lab</button>
+
+      <div class="drawer-group-title" data-i18n="nav.challenges">Challenges</div>
+      <button class="drawer-link" data-nav="challenges" data-i18n="nav.challenges">Design Challenges</button>
+
+      <div class="drawer-group-title" data-i18n="nav.explore">Explore</div>
+      <button class="drawer-link" data-nav="inspiration" data-i18n="nav.inspiration">Inspiration Gallery</button>
+      <button class="drawer-link" data-nav="critique" data-i18n="nav.critique">Design Critique</button>
+      <button class="drawer-link" data-nav="resources" data-i18n="nav.resources">Resource Library</button>
+      <button class="drawer-link" data-nav="community" data-i18n="nav.community">Community Wall</button>
+
+      <div class="drawer-group-title" data-i18n="nav.profile">Profile</div>
+      <button class="drawer-link" data-nav="progress" data-i18n="nav.progress">My Progress</button>
+      <button class="drawer-link" data-nav="admin" data-i18n="nav.admin">Admin Console</button>
+    </div>
+  </aside>
+
+  <!-- MAIN ROUTED CONTENT -->
+  <main id="app-view" class="page-shell"></main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup" data-nav="home" style="margin-bottom:12px;">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="8" height="8" rx="2" fill="#0B1933"/>
+                <circle cx="17" cy="7" r="4" fill="#0B1933"/>
+                <polygon points="3,21 11,13 19,21" fill="#0B1933"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">LEARN DESIGN</span>
+              <span class="brand-sub" data-i18n="brand.tagline">Learn. Explore. Create.</span>
+            </div>
+          </div>
+          <p style="font-size:0.86rem;max-width:34ch;margin:0 0 10px;" data-i18n="footer.desc">
+            An independent interactive graphic design learning platform and creative studio under NEURON — Artificial Intelligence &amp; Informatics Club.
+          </p>
+          <p class="footer-attribution" style="font-size:0.84rem;margin:0;" data-i18n="footer.attribution">
+            Created and managed by Nofi — LEARN DESIGN, a creative initiative by NEURON.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer.navHeading">Destinations</h3>
+          <ul class="footer-links">
+            <li><button data-nav="home" data-i18n="nav.home">Home</button></li>
+            <li><button data-nav="learn" data-i18n="nav.learn">Learn</button></li>
+            <li><button data-nav="create" data-i18n="nav.create">Create</button></li>
+            <li><button data-nav="labs" data-i18n="nav.labs">Labs</button></li>
+            <li><button data-nav="challenges" data-i18n="nav.challenges">Challenges</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer.toolsHeading">Tools &amp; Labs</h3>
+          <ul class="footer-links">
+            <li><button data-nav="academy" data-i18n="nav.academy">Design Academy</button></li>
+            <li><button data-nav="dictionary" data-i18n="nav.dictionary">Design Dictionary</button></li>
+            <li><button data-nav="color-lab" data-i18n="nav.colorLab">Color Lab</button></li>
+            <li><button data-nav="typography-lab" data-i18n="nav.typographyLab">Typography Lab</button></li>
+            <li><button data-nav="poster-lab" data-i18n="nav.posterLab">Poster Composition Lab</button></li>
+          </ul>
+        </div>
+
+        
+<div>
+  <h3 class="footer-heading" data-i18n="footer.communityHeading">Community &amp; Info</h3>
+  <ul class="footer-links">
+    <li><button data-nav="inspiration" data-i18n="nav.inspiration">Inspiration Gallery</button></li>
+    <li><button data-nav="critique" data-i18n="nav.critique">Design Critique</button></li>
+    <li><button data-nav="resources" data-i18n="nav.resources">Resource Library</button></li>
+    <li><button data-nav="community" data-i18n="nav.community">Community Wall</button></li>
+    <li><button data-nav="progress" data-i18n="nav.progress">My Progress</button></li>
+    <li style="margin-top:6px;font-size:0.78rem;color:var(--ink-white-soft);" data-i18n="footer.placeholderChannels">
+      Official Channels:
+    </li>
+    <li>
+      <a href="https://www.instagram.com/neuronclub.dz/"
+         target="_blank" rel="noopener noreferrer">
+        Instagram — NEURON Club
+      </a>
+    </li>
+    <li>
+      <a href="https://neuron-ai-club.vercel.app/ar/"
+         target="_blank" rel="noopener noreferrer">
+        Website — NEURON AI Club
+      </a>
+    </li>
+  </ul>
+</div>
+</div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">© 2026 LEARN DESIGN · NEURON — Artificial Intelligence &amp; Informatics Club.</span>
+        <span data-i18n="footer.creator">Created and managed by Nofi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Ordered Scripts -->
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="data/academyData.js"></script>
+  <script defer src="data/i18nAcademyAr.js"></script>
+  <script defer src="data/dictionaryData.js"></script>
+  <script defer src="data/labsData.js"></script>
+  <script defer src="data/posterData.js"></script>
+  <script defer src="data/challengesData.js"></script>
+  <script defer src="data/exploreData.js"></script>
+  <script defer src="data/i18nContentAr.js"></script>
+  <script defer src="js/pages/home.js"></script>
+  <script defer src="js/pages/academy.js"></script>
+  <script defer src="js/pages/dictionary.js"></script>
+  <script defer src="js/pages/colorLab.js"></script>
+  <script defer src="js/pages/typographyLab.js"></script>
+  <script defer src="js/pages/playground.js"></script>
+  <script defer src="js/pages/posterLab.js"></script>
+  <script defer src="js/pages/challenges.js"></script>
+  <script defer src="js/pages/explore.js"></script>
+  <script defer src="js/pages/profileAdmin.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

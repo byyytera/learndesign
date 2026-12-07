@@ -1,0 +1,6 @@
+{
+  "name": "LEARN DESIGN | NEURON",
+  "description": "LEARN DESIGN by NEURON — Bilingual interactive graphic design learning platform with Academy lessons, Design Dictionary, Color & Typography Labs, Poster Composition Studio, Challenges, and Gemini Design Mentor. Created and managed by Nofi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

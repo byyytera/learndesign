@@ -1,0 +1,599 @@
+/* ==========================================================================
+   NEURON — LEARN DESIGN | Academy, Dictionary, Interactive Labs & Poster Lab
+   Unified Dark Editorial & Studio Surfaces
+   ========================================================================== */
+
+.academy-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.academy-layout > *,
+.color-lab-grid > *,
+.type-lab-grid > *,
+.studio-shell > * {
+  min-width: 0;
+}
+
+.academy-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.academy-sidebar-heading {
+  padding: 6px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-slate);
+}
+
+.academy-list-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 66vh;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+
+/* Category Cards & Sidebar Lesson Items */
+.category-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface-1);
+  color: var(--ink-offwhite);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.category-tab:hover {
+  border-color: var(--border-blue);
+  background: var(--bg-surface-2);
+  color: var(--ink-white);
+  transform: translateX(2px);
+}
+
+html[dir="rtl"] .category-tab:hover {
+  transform: translateX(-2px);
+}
+
+.category-tab.active {
+  background: rgba(245, 201, 40, 0.13);
+  color: var(--ink-white);
+  border-color: var(--accent-yellow);
+  box-shadow: inset 3px 0 0 var(--accent-yellow), 0 8px 22px rgba(2, 6, 16, 0.35);
+  font-weight: 700;
+}
+
+html[dir="rtl"] .category-tab.active {
+  box-shadow: inset -3px 0 0 var(--accent-yellow), 0 8px 22px rgba(2, 6, 16, 0.35);
+}
+
+.category-tab-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-slate);
+  margin-bottom: 2px;
+}
+
+.category-tab.active .category-tab-code {
+  color: var(--accent-yellow);
+}
+
+/* Main Editorial Reading Card (Academy & Dictionary) */
+.lesson-reader {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-dark-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-dark);
+  color: var(--ink-offwhite);
+  min-width: 0;
+}
+
+.lesson-reader h2 {
+  color: var(--ink-white);
+}
+
+.lesson-reader h3,
+.lesson-reader h4 {
+  color: var(--ink-white);
+}
+
+.lesson-intro {
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--ink-offwhite);
+  margin: 0 0 20px;
+  max-width: 64ch;
+}
+
+.lesson-prose {
+  color: var(--ink-white-soft);
+  line-height: 1.75;
+  margin: 0 0 22px;
+  max-width: 66ch;
+}
+
+.lesson-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-slate);
+  margin-bottom: 8px;
+}
+
+.lesson-diagram-frame {
+  max-width: 460px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface-inset);
+}
+
+.lesson-list {
+  margin: 8px 0 0;
+  padding-inline-start: 20px;
+  color: var(--ink-white-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lesson-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-dark);
+}
+
+/* Collapsible Lesson Details */
+.lesson-accordion {
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-inset);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.lesson-accordion[open] {
+  border-color: var(--border-dark-yellow);
+}
+
+.lesson-accordion summary {
+  padding: 14px 18px;
+  font-family: var(--font-subheading);
+  font-weight: 600;
+  color: var(--ink-white);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.lesson-accordion summary:hover {
+  background: rgba(56, 189, 248, 0.07);
+}
+
+.lesson-accordion summary::-webkit-details-marker { display: none; }
+
+.accordion-chevron {
+  display: inline-block;
+  color: var(--accent-yellow);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.lesson-accordion[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.lesson-accordion[open] .lesson-accordion-body {
+  animation: contentSwap 260ms var(--ease-out) both;
+}
+
+.lesson-accordion-body {
+  padding: 4px 18px 18px;
+  color: var(--ink-white-soft);
+  border-top: 1px solid rgba(148, 179, 224, 0.10);
+}
+
+.lesson-accordion-body strong {
+  color: var(--ink-white);
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* Good vs Bad Comparison Boxes */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 var(--space-5);
+}
+
+.compare-box {
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  border: 1px solid var(--border-dark);
+  min-width: 0;
+  color: var(--ink-offwhite);
+}
+
+.compare-box p {
+  color: var(--ink-white-soft);
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.compare-box.good {
+  background: rgba(34, 197, 139, 0.09);
+  border-color: rgba(34, 197, 139, 0.36);
+}
+
+.compare-box.good .compare-title {
+  color: var(--status-success-ink);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.compare-box.bad {
+  background: rgba(240, 98, 108, 0.09);
+  border-color: rgba(240, 98, 108, 0.36);
+}
+
+.compare-box.bad .compare-title {
+  color: var(--status-error-ink);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Knowledge Quiz Surface & Answer States */
+.quiz-panel {
+  padding: 20px;
+  background: var(--bg-surface-inset);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark-strong);
+  margin-top: 22px;
+}
+
+.quiz-question {
+  font-weight: 700;
+  color: var(--ink-white);
+  margin: 0 0 10px;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 11px 15px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface-1);
+  color: var(--ink-offwhite);
+  cursor: pointer;
+  font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.quiz-option:hover {
+  border-color: var(--accent-blue);
+  background: var(--bg-surface-2);
+  color: var(--ink-white);
+  transform: translateX(2px);
+}
+
+html[dir="rtl"] .quiz-option:hover {
+  transform: translateX(-2px);
+}
+
+.quiz-option.selected {
+  border-color: var(--accent-yellow);
+  background: rgba(245, 201, 40, 0.16);
+  color: var(--ink-white);
+  font-weight: 600;
+}
+
+.quiz-option.correct {
+  border-color: var(--status-success);
+  background: rgba(34, 197, 139, 0.18);
+  color: #A7F3D0;
+  font-weight: 600;
+}
+
+.quiz-option.wrong {
+  border-color: var(--status-error);
+  background: rgba(240, 98, 108, 0.18);
+  color: #FECACA;
+}
+
+/* Dictionary Application Box & A-Z Bar */
+.dict-app-box {
+  padding: 16px;
+  background: var(--bg-surface-inset);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+  margin-bottom: 20px;
+}
+
+.dict-app-box p {
+  margin: 0;
+  color: var(--ink-white-soft);
+}
+
+.alpha-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: var(--space-3) 0 0;
+}
+
+.alpha-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface-inset);
+  color: var(--ink-white-soft);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+
+.alpha-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--ink-white);
+  transform: translateY(-1px);
+}
+
+.alpha-btn.active {
+  background: var(--accent-yellow);
+  color: var(--ink-black);
+  border-color: var(--accent-yellow);
+  font-weight: 700;
+}
+
+/* Color Lab */
+.color-lab-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.wheel-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.swatch-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+  gap: 12px;
+}
+
+.swatch-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface-inset);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast);
+}
+
+.swatch-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-yellow);
+}
+
+.swatch-color {
+  height: 86px;
+  cursor: pointer;
+}
+
+.swatch-info {
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* Typography Lab */
+.type-lab-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.type-preview-stage {
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  min-height: 360px;
+  border: 1px solid var(--border-dark-strong);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+  transition: background var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
+}
+
+/* Design Playground & Poster Composition Lab */
+.studio-shell {
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.studio-panel {
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.canvas-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.poster-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 3 / 4;
+  background: #0B1933;
+  border: 2px solid var(--border-dark-yellow);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  box-shadow: var(--shadow-dark);
+  direction: ltr;
+}
+
+.poster-canvas.show-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(245, 201, 40, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 201, 40, 0.16) 1px, transparent 1px);
+  background-size: 25% 25%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.poster-canvas.show-margins::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.canvas-element {
+  position: absolute;
+  cursor: grab;
+  padding: 4px 6px;
+  border: 1px dashed transparent;
+  border-radius: 4px;
+  box-sizing: border-box;
+  line-height: 1.25;
+}
+
+.canvas-element:hover {
+  border-color: rgba(245, 201, 40, 0.65);
+}
+
+.canvas-element.selected {
+  border: 1.5px solid var(--accent-yellow);
+  background: rgba(245, 201, 40, 0.08);
+  cursor: grabbing;
+  z-index: 30;
+}
+
+.resize-handle {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--accent-yellow);
+  border: 2px solid var(--bg-navy);
+  cursor: nwse-resize;
+  display: none;
+}
+
+.canvas-element.selected .resize-handle {
+  display: block;
+}
+
+.range-input {
+  width: 100%;
+  accent-color: var(--accent-yellow);
+  cursor: pointer;
+}
+
+/* Recessed Surface Utility for Sub-Panels */
+.inset-panel {
+  padding: 14px;
+  background: var(--bg-surface-inset);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+}
+
+@media (max-width: 1120px) {
+  .studio-shell { grid-template-columns: 1fr; }
+  .color-lab-grid, .type-lab-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .academy-layout { grid-template-columns: 1fr; }
+  .academy-sidebar { position: static; }
+  .comparison-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .lesson-reader {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+  .quiz-panel {
+    padding: var(--space-4);
+  }
+  .type-preview-stage {
+    padding: var(--space-4);
+    min-height: 260px;
+  }
+  .studio-panel {
+    padding: var(--space-3);
+  }
+}

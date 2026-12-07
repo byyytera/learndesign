@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-midnight: #f6f7fb;
+  --surface-navy: #ffffff;
+  --surface-elevated: #eef2f9;
+  --border-hairline: rgba(15, 23, 42, 0.12);
+  --border-blue: rgba(37, 99, 235, 0.28);
+  --accent-blue: #2563eb;
+  --accent-cyan: #1d4ed8;
+  --accent-yellow: #facc15;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --scrollbar-track: #e9eef7;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.22);
+}
+
+.dark {
+  --bg-midnight: #030717;
+  --surface-navy: #09152e;
+  --surface-elevated: #0e1f42;
+  --border-hairline: rgba(148, 163, 184, 0.16);
+  --border-blue: rgba(56, 189, 248, 0.28);
+  --accent-blue: #2563eb;
+  --accent-cyan: #38bdf8;
+  --accent-yellow: #facc15;
+  --ink-primary: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --scrollbar-track: #050d1e;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.24);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-midnight);
+    color: var(--ink-primary);
+    font-family: "Manrope", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] {
+    font-family: "IBM Plex Sans Arabic", "Tajawal", "Manrope", system-ui, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--bg-midnight);
+    color: var(--ink-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
+
+.font-display {
+  font-family: "Playfair Display", "Tajawal", Georgia, serif;
+}
+
+.font-brand-geometric {
+  font-family: "Syne", "Manrope", sans-serif;
+}
+
+.font-editorial-italic {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-style: italic;
+}
+
+html[dir="rtl"] .font-display,
+html[dir="rtl"] .font-editorial-italic {
+  font-family: "Tajawal", "Cairo", "Playfair Display", sans-serif;
+  font-style: normal;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+html[dir="rtl"] .font-mono-tabular {
+  font-family: "JetBrains Mono", "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+}
+
+/* Lab specimen preview fonts */
+.specimen-playfair { font-family: "Playfair Display", serif; }
+.specimen-cormorant { font-family: "Cormorant Garamond", serif; }
+.specimen-syne { font-family: "Syne", sans-serif; }
+.specimen-manrope { font-family: "Manrope", sans-serif; }
+.specimen-script { font-family: "Dancing Script", cursive; }
+.specimen-cairo { font-family: "Cairo", sans-serif; }
+.specimen-tajawal { font-family: "Tajawal", sans-serif; }
+.specimen-ibm-ar { font-family: "IBM Plex Sans Arabic", sans-serif; }
+
+@keyframes studioMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-studio-marquee {
+  animation: studioMarquee 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-studio-marquee:hover {
+  animation-play-state: paused;
+}
+
+[data-motion-paused="true"] .animate-studio-marquee {
+  animation-play-state: paused !important;
+}
+
+/* Original Hero Motion Art Keyframes (compositor-only transform/opacity) */
+@keyframes floatFrame {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes floatHandle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -8px, 0);
+  }
+}
+
+@keyframes slowOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dashTravel {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes strokeSweep {
+  0% {
+    stroke-dashoffset: 260;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dividerBeam {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
+@keyframes scanPulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.hero-art-float {
+  animation: floatFrame 11s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.hero-art-handle {
+  animation: floatHandle 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.hero-art-orbit {
+  animation: slowOrbit 46s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-art-dash {
+  animation: dashTravel 14s linear infinite;
+}
+
+.hero-line-sweep {
+  animation: strokeSweep 9s linear infinite;
+}
+
+.divider-beam-sweep {
+  animation: dividerBeam 5.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.hero-art-pulse {
+  animation: scanPulse 6s ease-in-out infinite;
+}
+
+[data-motion-paused="true"] .hero-art-float,
+[data-motion-paused="true"] .hero-art-handle,
+[data-motion-paused="true"] .hero-art-orbit,
+[data-motion-paused="true"] .hero-art-dash,
+[data-motion-paused="true"] .hero-line-sweep,
+[data-motion-paused="true"] .divider-beam-sweep,
+[data-motion-paused="true"] .hero-art-pulse {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art-float,
+  .hero-art-handle,
+  .hero-art-orbit,
+  .hero-art-dash,
+  .hero-line-sweep,
+  .divider-beam-sweep,
+  .hero-art-pulse {
+    animation: none !important;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.48);
+}
